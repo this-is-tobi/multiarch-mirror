@@ -306,7 +306,7 @@ jobs:
       packages: write
       id-token: write
       attestations: write
-    uses: this-is-tobi/github-workflows/.github/workflows/attest-docker.yml@4d73e676686b83489f09dcd2a555edc6d4f6c3b3 # v0
+    uses: this-is-tobi/github-workflows/.github/workflows/attest-docker.yml@4c71c4784649ac70fa1fe317a3d10cc2e9233678 # v0
     with:
       IMAGE_NAME: ${{ inputs.REGISTRY }}/${{ inputs.NAMESPACE }}/mostlymatter
       DIGEST: ${{ needs.merge.outputs.digest }}
