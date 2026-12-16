@@ -485,6 +485,8 @@ Access in workflow:
       "context": "./server/build",
       "dockerfile": "./server/build/Dockerfile",
       "args": {
+        "BASE_IMAGE": "cgr.dev/chainguard/static:latest-glibc",
+        "BUILDER_IMAGE": "cgr.dev/chainguard/go:latest-dev",
         "MM_PACKAGE": "https://releases.mattermost.com/${TAG}/mattermost-${TAG}-linux-amd64.tar.gz?src=docker"
       }
     }
@@ -497,6 +499,8 @@ Access in workflow:
       "context": "./server/build",
       "dockerfile": "./server/build/Dockerfile",
       "args": {
+        "BASE_IMAGE": "cgr.dev/chainguard/static:latest-glibc",
+        "BUILDER_IMAGE": "cgr.dev/chainguard/go:latest-dev",
         "MM_PACKAGE": "https://releases.mattermost.com/${TAG}/mattermost-${TAG}-linux-arm64.tar.gz?src=docker"
       }
     }
@@ -524,6 +528,8 @@ Access in workflow:
       "context": "./server/build",
       "dockerfile": "./server/build/Dockerfile",
       "args": {
+        "BASE_IMAGE": "cgr.dev/chainguard/static:latest-glibc",
+        "BUILDER_IMAGE": "cgr.dev/chainguard/go:latest-dev",
         "MM_PACKAGE": "https://releases.mattermost.com/${TAG}/mattermost-${TAG}-linux-amd64.tar.gz",
         "MOSTLYMATTER_BINARY": "https://packages.framasoft.org/projects/mostlymatter/mostlymatter-amd64-v${TAG}"
       }
@@ -536,6 +542,8 @@ Access in workflow:
       "context": "./server/build",
       "dockerfile": "./server/build/Dockerfile",
       "args": {
+        "BASE_IMAGE": "cgr.dev/chainguard/static:latest-glibc",
+        "BUILDER_IMAGE": "cgr.dev/chainguard/go:latest-dev",
         "MM_PACKAGE": "https://releases.mattermost.com/${TAG}/mattermost-${TAG}-linux-arm64.tar.gz",
         "MOSTLYMATTER_BINARY": "https://packages.framasoft.org/projects/mostlymatter/mostlymatter-arm64-v${TAG}"
       }

@@ -699,6 +699,8 @@ sed -i 's#curl -L \$MM_PACKAGE | tar -xvz#curl -L \$MM_PACKAGE | tar -xvz \&\& r
       "context": "./server/build",
       "dockerfile": "./server/build/Dockerfile",
       "args": {
+        "BASE_IMAGE": "cgr.dev/chainguard/static:latest-glibc",
+        "BUILDER_IMAGE": "cgr.dev/chainguard/go:latest-dev",
         "MM_PACKAGE": "https://releases.mattermost.com/${TAG}/mattermost-${TAG}-linux-amd64.tar.gz",
         "MOSTLYMATTER_BINARY": "https://packages.framasoft.org/projects/mostlymatter/mostlymatter-amd64-v${TAG}"
       }
@@ -711,6 +713,8 @@ sed -i 's#curl -L \$MM_PACKAGE | tar -xvz#curl -L \$MM_PACKAGE | tar -xvz \&\& r
       "context": "./server/build",
       "dockerfile": "./server/build/Dockerfile",
       "args": {
+        "BASE_IMAGE": "cgr.dev/chainguard/static:latest-glibc",
+        "BUILDER_IMAGE": "cgr.dev/chainguard/go:latest-dev",
         "MM_PACKAGE": "https://releases.mattermost.com/${TAG}/mattermost-${TAG}-linux-arm64.tar.gz",
         "MOSTLYMATTER_BINARY": "https://packages.framasoft.org/projects/mostlymatter/mostlymatter-arm64-v${TAG}"
       }

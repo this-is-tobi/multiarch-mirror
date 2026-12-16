@@ -303,6 +303,8 @@ jobs:
           outputs: type=image,name=${{ inputs.REGISTRY }}/${{ inputs.NAMESPACE }}/${{ env.IMAGE_NAME }},push-by-digest=true,name-canonical=true,push=true
           labels: ${{ steps.meta.outputs.labels }}
           build-args: |
+            BASE_IMAGE=${{ matrix.config.build.args.BASE_IMAGE }}
+            BUILDER_IMAGE=${{ matrix.config.build.args.BUILDER_IMAGE }}
             MM_PACKAGE=${{ matrix.config.build.args.MM_PACKAGE }}
             MOSTLYMATTER_BINARY=${{ matrix.config.build.args.MOSTLYMATTER_BINARY }}
           cache-from: type=local,src=/tmp/.buildx-cache

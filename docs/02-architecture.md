@@ -246,8 +246,12 @@ Version Source: GitHub Releases API
 Package Format: Pre-built tarball (.tar.gz)
 Dockerfile:     Official from mattermost/mattermost
 Modifications:  Remove SHA pinning only
-Build Args:     MM_PACKAGE=https://releases.mattermost.com/.../mattermost-{version}-linux-{arch}.tar.gz
+Build Args:     BASE_IMAGE=cgr.dev/chainguard/static:latest-glibc
+                BUILDER_IMAGE=cgr.dev/chainguard/go:latest-dev
+                MM_PACKAGE=https://releases.mattermost.com/.../mattermost-{version}-linux-{arch}.tar.gz
 ```
+
+Since 12.2.0, the upstream Dockerfiles default to base images from the private `cgr.dev/mattermost.com` registry, so both Mattermost and Mostlymatter builds override them with the public Chainguard images. Earlier versions ignore these two build args.
 
 #### Mostlymatter
 ```
@@ -262,7 +266,9 @@ Modifications:  1. Remove SHA pinning
                    - Remove Mattermost binary
                    - Download Mostlymatter binary
                    - Set executable permissions
-Build Args:     MM_PACKAGE=https://releases.mattermost.com/.../mattermost-{version}-linux-{arch}.tar.gz
+Build Args:     BASE_IMAGE=cgr.dev/chainguard/static:latest-glibc
+                BUILDER_IMAGE=cgr.dev/chainguard/go:latest-dev
+                MM_PACKAGE=https://releases.mattermost.com/.../mattermost-{version}-linux-{arch}.tar.gz
                 MOSTLYMATTER_BINARY=https://packages.framasoft.org/.../mostlymatter-{arch}-v{version}
 Key Challenge:  Framasoft packages are binaries only, missing supporting files (i18n, templates, config)
 Solution:       Use Mattermost's complete tarball, replace only the binary with Mostlymatter's version
