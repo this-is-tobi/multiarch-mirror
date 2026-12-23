@@ -488,7 +488,7 @@ jobs:
       fail-fast: false
       matrix:
         config: ${{ fromJSON(needs.prepare-merge.outputs.merge-matrix) }}
-    uses: this-is-tobi/github-workflows/.github/workflows/attest-docker.yml@51af252447da2f98d4fa2f15a441a9eacafaf7e0 # v0
+    uses: this-is-tobi/github-workflows/.github/workflows/attest-docker.yml@d1b1ad92e9476318ee79a3c06b7f48fadb12dd59 # v0
     with:
       IMAGE_NAME: ${{ inputs.REGISTRY }}/${{ inputs.NAMESPACE }}/mostlymatter
       DIGEST: ${{ fromJSON(needs.collect-digests.outputs.digests)[matrix.config.version] }}
